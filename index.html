@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZALDAN Storyboard AI v3.2</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root[data-theme="dark"] {
+  --bg: #0b0b0d; --surface: #15151a; --surface2: #1c1c24;
+  --border: #2a2a35; --text: #e8e8f0; --muted: #7c7c9a;
+  --card-bg: #15151a; --input-bg: #0b0b0d;
+}
+:root[data-theme="light"] {
+  --bg: #f4f4f8; --surface: #ffffff; --surface2: #f0f0f5;
+  --border: #d0d0e0; --text: #1a1a2e; --muted: #6060808;
+  --card-bg: #ffffff; --input-bg: #f8f8fc;
+}
+:root {
+  --blue: #4b83f4; --purple: #a956d6; --pink: #e85a71; --green: #4ade80;
+  --grad: linear-gradient(135deg,#4b83f4,#a956d6,#e85a71);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background 0.3s,color 0.3s}
+
+/* HEADER */
+header{padding:14px 28px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo h1{font-size:1.2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-badge{font-size:0.7rem;padding:3px 8px;border-radius:20px;background:rgba(169,86,214,0.15);border:1px solid rgba(169,86,214,0.3);color:#a956d6;font-weight:600}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-family:inherit;transition:0.2s;width:auto}
+.icon-btn:hover{border-color:var(--purple);color:var(--purple)}
+
+/* LAYOUT */
+.app{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px 28px;max-width:1500px;margin:auto}
+
+/* PANEL */
+.panel{background:var(--surface);border-radius:16px;border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:20px}
+.section-title{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:12px}
+
+/* UPLOAD */
+.upload-area{border:2px dashed var(--border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:0.25s;position:relative;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.upload-area:hover,.upload-area.drag-over{border-color:var(--purple);background:rgba(169,86,214,0.05)}
+.upload-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-area img.preview{width:100%;max-height:120px;object-fit:contain;border-radius:8px;display:none}
+.upload-area .upload-icon{font-size:1.8rem;opacity:0.5}
+.upload-area .upload-label{font-size:0.82rem;color:var(--muted)}
+.upload-area .upload-name{font-size:0.78rem;color:var(--purple);font-weight:600;display:none}
+.upload-area .remove-btn{position:absolute;top:8px;right:8px;background:rgba(232,90,113,0.2);border:none;color:#e85a71;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:0.75rem;display:none;align-items:center;justify-content:center;z-index:10}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* FORM */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:0.78rem;color:var(--muted);font-weight:600}
+input[type=text],textarea,select{width:100%;padding:10px 13px;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:9px;font-family:inherit;font-size:0.88rem;transition:border-color 0.2s}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
+select option{background:var(--surface)}
+textarea{resize:vertical;min-height:80px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* BUTTONS */
+.btn-primary{width:100%;background:var(--grad);color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:inherit;letter-spacing:0.02em;transition:0.2s}
+.btn-primary:hover:not(:disabled){opacity:0.88;transform:translateY(-1px);box-shadow:0 6px 20px rgba(169,86,214,0.3)}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.82rem;font-weight:600;transition:0.2s;width:auto}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue)}
+.btn-row{display:flex;gap:8px}
+
+/* OUTPUT PANEL */
+.output-panel{background:var(--surface);border-radius:16px;border:1px solid var(--border);min-height:500px;display:flex;flex-direction:column}
+.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;color:var(--muted);text-align:center;gap:12px}
+.empty-icon{font-size:3rem;opacity:0.3}
+.loader{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px;gap:16px}
+.spinner{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,0.08);border-top-color:var(--purple);animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-text{color:var(--muted);font-size:0.88rem;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* OUTPUT BODY */
+.output-body{display:none;padding:24px;flex-direction:column;gap:24px;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.out-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.meta-tags{display:flex;flex-wrap:wrap;gap:6px}
+.meta-tag{padding:4px 11px;border-radius:20px;font-size:0.75rem;font-weight:600;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.meta-tag span{color:var(--text);margin-left:4px}
+.action-row{display:flex;gap:8px}
+
+/* SECTION LABEL */
+.sec-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* TIMELINE */
+.timeline{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.tl-chip{flex-shrink:0;padding:7px 14px;border-radius:30px;font-size:0.78rem;font-weight:600;background:var(--surface2);border:1px solid var(--border);white-space:nowrap;cursor:default;transition:0.2s}
+.tl-chip:hover{border-color:var(--purple);color:var(--purple)}
+.tl-sep{color:var(--border);display:flex;align-items:center;font-size:1rem;flex-shrink:0}
+
+/* SCENE CARDS */
+.scenes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.scene-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color 0.2s}
+.scene-card:hover{border-color:rgba(169,86,214,0.4)}
+.scene-num{font-size:0.68rem;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px}
+.scene-title{font-weight:700;font-size:0.95rem;color:var(--text);margin-bottom:8px}
+.scene-visual{font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:6px}
+.scene-dir{font-size:0.78rem;color:#6a7aa8;margin-bottom:6px}
+.scene-dur{font-size:0.72rem;color:var(--blue);font-weight:600}
+
+/* VOICE OVER */
+.voiceover-box{background:rgba(75,131,244,0.07);border-left:3px solid var(--blue);padding:16px 18px;border-radius:0 10px 10px 0;font-style:italic;font-size:0.88rem;color:#c5d5ff;line-height:1.8}
+
+/* PROMPT STUDIO */
+.prompts-wrap{display:flex;flex-direction:column;gap:12px}
+.prompt-card{background:var(--input-bg);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border)}
+.prompt-tool{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;color:var(--pink);text-transform:uppercase}
+.copy-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:6px;font-size:0.72rem;font-weight:700;cursor:pointer;font-family:inherit;transition:0.2s;width:auto}
+.copy-btn:hover{border-color:var(--blue);color:var(--blue)}
+.copy-btn.copied{border-color:var(--green);color:var(--green)}
+.prompt-body{padding:12px 14px;font-family:'Courier New',monospace;font-size:0.8rem;color:#b5cea8;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+
+/* ERROR */
+.error-box{background:rgba(232,90,113,0.1);border:1px solid rgba(232,90,113,0.3);border-radius:10px;padding:14px 18px;color:#f08090;font-size:0.85rem;display:none;margin:16px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-size:0.85rem;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:999;transform:translateY(80px);opacity:0;transition:0.3s;max-width:300px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:var(--green);color:var(--green)}
+.toast.error{border-color:var(--pink);color:var(--pink)}
+
+/* EXPORT BTN */
+.export-btn{background:transparent;border:1px solid var(--purple);color:var(--purple);padding:8px 16px;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:inherit;transition:0.2s;width:auto}
+.export-btn:hover{background:rgba(169,86,214,0.1)}
+.export-btn:disabled{opacity:0.5;cursor:not-allowed}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;padding:14px}
+  .form-grid{grid-template-columns:1fr}
+  header{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <h1>✨ ZALDAN Storyboard AI</h1>
+    <span class="logo-badge">v3.2</span>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="saveProject()">💾 Save</button>
+    <button class="icon-btn" onclick="loadProject()">📂 Load</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+  </div>
+</header>
+
+<div class="app">
+  <!-- LEFT PANEL -->
+  <div class="panel">
+
+    <!-- ASSET MANAGER -->
+    <div>
+      <div class="section-title">📁 Asset Manager</div>
+      <div class="upload-grid">
+        <!-- Product Upload -->
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;font-weight:600">Visual Produk</div>
+          <div class="upload-area" id="productZone">
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" id="productInput">
+            <img class="preview" id="productPreview">
+            <div class="upload-icon" id="productIcon">🖼️</div>
+            <div class="upload-label" id="productLabel">Klik atau drag</div>
+            <div class="upload-name" id="productName"></div>
+            <button class="remove-btn" id="productRemove" onclick="removeUpload('product')">✕</button>
+          </div>
+        </div>
+        <!-- Model Upload -->
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;font-weight:600">Model Referensi</div>
+          <div class="upload-area" id="modelZone">
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" id="modelInput">
+            <img class="preview" id="modelPreview">
+            <div class="upload-icon" id="modelIcon">👤</div>
+            <div class="upload-label" id="modelLabel">Klik atau drag</div>
+            <div class="upload-name" id="modelName"></div>
+            <button class="remove-btn" id="modelRemove" onclick="removeUpload('model')">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN BUILDER -->
+    <div>
+      <div class="section-title">🎯 Campaign Builder</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="form-grid">
+          <div class="field">
+            <label>Nama Produk *</label>
+            <input type="text" id="product" placeholder="cth: Parfum X">
+          </div>
+          <div class="field">
+            <label>Brand *</label>
+            <input type="text" id="brand" placeholder="cth: ZALDAN">
+          </div>
+        </div>
+        <div class="field">
+          <label>Target Audience</label>
+          <input type="text" id="audience" placeholder="cth: Remaja 15-25 tahun">
+        </div>
+        <div class="field">
+          <label>Platform</label>
+          <select id="platform">
+            <option>TikTok (9:16)</option>
+            <option>Instagram Reels (9:16)</option>
+            <option>YouTube Commercial (16:9)</option>
+            <option>Facebook Ads (1:1)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Brief Campaign</label>
+          <textarea id="brief" placeholder="Jelaskan konsep, tone, dan tujuan campaign..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn-primary" onclick="generateStoryboard()" id="genBtn">✦ Generate Storyboard</button>
+      <div class="btn-row">
+        <button class="btn-secondary" style="flex:1" onclick="clearForm()">🗑 Clear</button>
+        <button class="btn-secondary" style="flex:1" onclick="saveProject()">💾 Save Project</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="output-panel" id="outputPanel">
+    <div class="error-box" id="errorBox"></div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">🎬</div>
+      <p style="font-weight:600">Siap Generate Storyboard</p>
+      <p style="font-size:0.82rem;opacity:0.6">Isi Campaign Builder di kiri, lalu klik Generate.<br>AI akan membuat scene, voice over, dan prompt gambar.</p>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <div class="loader-text" id="loaderText">AI sedang meracik konsep...</div>
+    </div>
+
+    <div class="output-body" id="outputBody">
+
+      <!-- META + ACTIONS -->
+      <div class="out-header">
+        <div class="meta-tags" id="metaTags"></div>
+        <div class="action-row">
+          <button class="export-btn" onclick="exportPDF()" id="exportBtn">⬇ Export PDF</button>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div>
+        <p class="sec-label">🎞️ Visual Flow</p>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <!-- SCENES -->
+      <div>
+        <p class="sec-label">🎬 Scene Breakdown</p>
+        <div class="scenes-grid" id="scenesGrid"></div>
+      </div>
+
+      <!-- VOICE OVER -->
+      <div>
+        <p class="sec-label">🎙️ Voice Over Script</p>
+        <div class="voiceover-box" id="voiceBox"></div>
+      </div>
+
+      <!-- PROMPTS -->
+      <div>
+        <p class="sec-label">⚙️ Prompt Studio</p>
+        <div class="prompts-wrap" id="promptsWrap"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== STATE =====================
+const state = { productB64: null, modelB64: null };
+
+// ===================== THEME =====================
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙 Dark' : '☀️ Light';
+}
+
+// ===================== TOAST =====================
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type} show`;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+// ===================== UPLOAD =====================
+function setupUpload(prefix) {
+  const input = document.getElementById(prefix + 'Input');
+  const zone  = document.getElementById(prefix + 'Zone');
+
+  // File input change
+  input.addEventListener('change', function(e) {
+    e.stopPropagation();
+    if (this.files && this.files[0]) processFile(prefix, this.files[0]);
+  });
+
+  // Drag & drop
+  zone.addEventListener('dragover', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    this.classList.add('drag-over');
+  });
+  zone.addEventListener('dragleave', function(e) {
+    e.stopPropagation();
+    this.classList.remove('drag-over');
+  });
+  zone.addEventListener('drop', function(e) {
+    e.preventDefault(); e.stopPropagation();
+    this.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) processFile(prefix, file);
+  });
+}
+
+function processFile(prefix, file) {
+  // Validate
+  const allowed = ['image/jpeg','image/png','image/webp','image/gif'];
+  if (!allowed.includes(file.type)) {
+    showToast('Format tidak didukung. Gunakan JPG/PNG/WEBP/GIF', 'error');
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    showToast('File terlalu besar. Maksimal 5MB', 'error');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const b64 = e.target.result;
+    state[prefix + 'B64'] = b64;
+
+    // Update UI
+    const preview = document.getElementById(prefix + 'Preview');
+    const icon    = document.getElementById(prefix + 'Icon');
+    const label   = document.getElementById(prefix + 'Label');
+    const nameEl  = document.getElementById(prefix + 'Name');
+    const removeBtn = document.getElementById(prefix + 'Remove');
+
+    preview.src = b64;
+    preview.style.display = 'block';
+    icon.style.display = 'none';
+    label.style.display = 'none';
+    nameEl.textContent = file.name.length > 18 ? file.name.substring(0,16)+'…' : file.name;
+    nameEl.style.display = 'block';
+    removeBtn.style.display = 'flex';
+    showToast(`${prefix === 'product' ? 'Produk' : 'Model'} berhasil diupload ✓`);
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeUpload(prefix) {
+  state[prefix + 'B64'] = null;
+  document.getElementById(prefix + 'Input').value = '';
+  document.getElementById(prefix + 'Preview').style.display = 'none';
+  document.getElementById(prefix + 'Preview').src = '';
+  document.getElementById(prefix + 'Icon').style.display = 'block';
+  document.getElementById(prefix + 'Label').style.display = 'block';
+  document.getElementById(prefix + 'Name').style.display = 'none';
+  document.getElementById(prefix + 'Remove').style.display = 'none';
+  event.stopPropagation();
+}
+
+// ===================== FORM =====================
+function clearForm() {
+  ['product','brand','audience','brief'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('platform').selectedIndex = 0;
+  removeUpload('product');
+  removeUpload('model');
+  setUI('empty');
+  hideError();
+}
+
+// ===================== SAVE/LOAD =====================
+function saveProject() {
+  const data = {
+    product: document.getElementById('product').value,
+    brand: document.getElementById('brand').value,
+    audience: document.getElementById('audience').value,
+    platform: document.getElementById('platform').value,
+    brief: document.getElementById('brief').value,
+    productB64: state.productB64,
+    modelB64: state.modelB64,
+    savedAt: new Date().toISOString()
+  };
+  localStorage.setItem('zaldan_project', JSON.stringify(data));
+  showToast('Project tersimpan ✓');
+}
+
+function loadProject() {
+  const raw = localStorage.getItem('zaldan_project');
+  if (!raw) { showToast('Tidak ada project tersimpan', 'error'); return; }
+  const data = JSON.parse(raw);
+  document.getElementById('product').value = data.product || '';
+  document.getElementById('brand').value = data.brand || '';
+  document.getElementById('audience').value = data.audience || '';
+  document.getElementById('brief').value = data.brief || '';
+  document.getElementById('platform').value = data.platform || 'TikTok (9:16)';
+  if (data.productB64) restoreUpload('product', data.productB64);
+  if (data.modelB64) restoreUpload('model', data.modelB64);
+  showToast('Project berhasil dimuat ✓');
+}
+
+function restoreUpload(prefix, b64) {
+  state[prefix + 'B64'] = b64;
+  const preview = document.getElementById(prefix + 'Preview');
+  preview.src = b64;
+  preview.style.display = 'block';
+  document.getElementById(prefix + 'Icon').style.display = 'none';
+  document.getElementById(prefix + 'Label').style.display = 'none';
+  document.getElementById(prefix + 'Name').textContent = 'Tersimpan';
+  document.getElementById(prefix + 'Name').style.display = 'block';
+  document.getElementById(prefix + 'Remove').style.display = 'flex';
+}
+
+// ===================== LOADER =====================
+const LOADER_MSGS = [
+  'AI sedang meracik konsep visual...',
+  'Menyusun scene breakdown...',
+  'Menulis voice over script...',
+  'Membuat prompts gambar...',
+  'Hampir selesai...'
+];
+let loaderInterval = null;
+
+function startLoader() {
+  let i = 0;
+  document.getElementById('loaderText').textContent = LOADER_MSGS[0];
+  loaderInterval = setInterval(() => {
+    i = (i + 1) % LOADER_MSGS.length;
+    document.getElementById('loaderText').textContent = LOADER_MSGS[i];
+  }, 2200);
+}
+function stopLoader() { clearInterval(loaderInterval); }
+
+// ===================== UI STATE =====================
+function setUI(s) {
+  document.getElementById('emptyState').style.display = s === 'empty' ? 'flex' : 'none';
+  document.getElementById('loader').style.display = s === 'loading' ? 'flex' : 'none';
+  document.getElementById('outputBody').style.display = s === 'output' ? 'flex' : 'none';
+  const btn = document.getElementById('genBtn');
+  btn.disabled = s === 'loading';
+  btn.textContent = s === 'loading' ? 'Generating...' : '✦ Generate Storyboard';
+}
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function hideError() {
+  document.getElementById('errorBox').style.display = 'none';
+}
+
+// ===================== GENERATE =====================
+async function generateStoryboard() {
+  const product  = document.getElementById('product').value.trim();
+  const brand    = document.getElementById('brand').value.trim();
+  const audience = document.getElementById('audience').value.trim();
+  const platform = document.getElementById('platform').value;
+  const brief    = document.getElementById('brief').value.trim();
+
+  if (!product || !brand) {
+    showError('Mohon isi Nama Produk dan Brand terlebih dahulu.');
+    return;
+  }
+  hideError();
+  setUI('loading');
+  startLoader();
+
+  const imageContext = [
+    state.productB64 ? 'Gambar produk telah diupload, gunakan sebagai referensi visual utama.' : '',
+    state.modelB64   ? 'Gambar model referensi telah diupload, gunakan sebagai panduan karakter.' : ''
+  ].filter(Boolean).join(' ');
+
+  const systemPrompt = `You are a JSON API for creative advertising storyboards. Output ONLY valid JSON, no markdown, no extra text.
+
+JSON structure (fill all fields with creative content):
+{"scenes":[{"title":"string","duration":"string","visual":"string","direction":"string"}],"voiceover":"string","prompts":{"veo3":"string","kling":"string","runway":"string","stable_diffusion":"string"}}
+
+Rules:
+- 5 scenes: Hook, Problem, Solution, Benefit, CTA
+- voiceover: persuasive Indonesian with [Jeda] markers  
+- All 4 prompts in English, cinematic and detailed
+- No markdown, no backticks, pure JSON only`;
+
+  const userPrompt = `Create a storyboard:
+Product: ${product}
+Brand: ${brand}
+Audience: ${audience || 'General'}
+Platform: ${platform}
+Brief: ${brief || 'Engaging product advertisement'}
+${imageContext}`;
+
+  try {
+    const res = await fetch('https://zaldanstory.zaldan212.workers.dev/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    stopLoader();
+    const data = await res.json();
+
+    // Support OpenRouter (choices) and Anthropic (content) formats
+    let rawText = '';
+    if (data.choices && data.choices[0]) {
+      rawText = data.choices[0].message?.content || '';
+    } else if (data.content) {
+      rawText = data.content.map(b => b.text || '').join('');
+    } else if (data.error) {
+      throw new Error(data.error.message || JSON.stringify(data.error));
+    }
+
+    if (!rawText) throw new Error('Respons kosong dari AI.');
+
+    // Parse JSON or fallback to markdown parser
+    let parsed = null;
+    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      try { parsed = JSON.parse(jsonMatch[0]); } catch(e) {}
+    }
+    if (!parsed) parsed = parseMarkdown(rawText);
+
+    renderOutput(parsed, { product, brand, audience, platform });
+
+  } catch(err) {
+    stopLoader();
+    showError('Error: ' + err.message);
+    setUI('empty');
+  }
+}
+
+// ===================== MARKDOWN PARSER =====================
+function parseMarkdown(text) {
+  const clean = s => s.replace(/[*#_`|>]/g, '').replace(/\s+/g, ' ').trim();
+  const lines = text.split('\n').map(clean).filter(l => l.length > 3);
+  const sceneKeys = ['hook','problem','masalah','solution','solusi','benefit','manfaat','cta','call to action','scene','opening','reveal'];
+  
+  let scenes = [], current = null, voiceover = '', inVO = false;
+  const prompts = { veo3: '', kling: '', runway: '', stable_diffusion: '' };
+
+  for (const line of lines) {
+    const low = line.toLowerCase();
+    if (low.match(/voice.?over|narasi|script|naskah/)) { inVO = true; continue; }
+    if (low.match(/veo|kling|runway|stable|midjourney|prompt/)) inVO = false;
+    const isHeader = sceneKeys.some(k => low.includes(k)) && line.length < 80;
+    if (isHeader || low.match(/^scene\s*\d/i)) {
+      if (current && (current.visual || current.direction)) scenes.push(current);
+      current = { title: line.replace(/^(scene\s*\d+:?\s*)/i,'').substring(0,50), duration:'', visual:'', direction:'' };
+      inVO = false;
+    } else if (inVO && line.length > 8) {
+      voiceover += line + ' ';
+    } else if (low.includes('veo') || low.includes('veo3')) {
+      const ni = lines.indexOf(line) + 1;
+      if (lines[ni]) prompts.veo3 = lines[ni];
+    } else if (low.includes('kling')) {
+      const ni = lines.indexOf(line) + 1;
+      if (lines[ni]) prompts.kling = lines[ni];
+    } else if (low.includes('runway')) {
+      const ni = lines.indexOf(line) + 1;
+      if (lines[ni]) prompts.runway = lines[ni];
+    } else if (low.includes('stable')) {
+      const ni = lines.indexOf(line) + 1;
+      if (lines[ni]) prompts.stable_diffusion = lines[ni];
+    } else if (current) {
+      if (low.match(/camera|shot|angle|close|wide|zoom|pan|fade|kamera/)) current.direction += line + ' ';
+      else if (low.match(/\d+.*(sec|detik)/)) current.duration = line.substring(0,25);
+      else if (line.length > 8) current.visual += line + ' ';
+    }
+  }
+  if (current && (current.visual || current.direction)) scenes.push(current);
+
+  const defaults = ['Hook','Problem','Solution','Benefit','CTA'];
+  while (scenes.length < 5) {
+    const i = scenes.length;
+    scenes.push({ title: defaults[i], duration:'', visual: lines[i*2] || defaults[i], direction:'' });
+  }
+  if (!prompts.veo3) prompts.veo3 = 'Cinematic commercial, 85mm lens, f/1.4, dramatic studio lighting, 8K, photorealistic --ar 9:16 --style raw';
+  if (!prompts.kling) prompts.kling = 'High-end commercial scene, professional model, natural motion, 4K cinematic quality, soft lighting';
+  if (!prompts.runway) prompts.runway = 'Commercial product showcase, smooth camera movement, vibrant colors, professional grade, Gen-3';
+  if (!prompts.stable_diffusion) prompts.stable_diffusion = '(masterpiece, best quality:1.2), hyperrealistic product showcase, 85mm lens, volumetric lighting, sharp focus';
+
+  return { scenes: scenes.slice(0,6), voiceover: voiceover.trim() || lines.slice(0,4).join(' '), prompts };
+}
+
+// ===================== RENDER =====================
+function renderOutput(data, meta) {
+  // Meta tags
+  document.getElementById('metaTags').innerHTML = [
+    ['🛍️ Produk', meta.product],
+    ['🏷️ Brand', meta.brand],
+    meta.audience ? ['👥 Audience', meta.audience] : null,
+    ['📱 Platform', meta.platform]
+  ].filter(Boolean).map(([k,v]) => `<div class="meta-tag">${k}<span>${v}</span></div>`).join('');
+
+  // Timeline
+  document.getElementById('timeline').innerHTML = data.scenes.map((s,i) =>
+    `${i > 0 ? '<div class="tl-sep">›</div>' : ''}<div class="tl-chip">Scene ${i+1} · ${s.title}</div>`
+  ).join('');
+
+  // Scenes
+  document.getElementById('scenesGrid').innerHTML = data.scenes.map((s,i) => `
+    <div class="scene-card">
+      <div class="scene-num">Scene ${i+1}</div>
+      <div class="scene-title">${s.title}</div>
+      ${s.visual ? `<div class="scene-visual">${s.visual.substring(0,180)}</div>` : ''}
+      ${s.direction ? `<div class="scene-dir">🎥 ${s.direction.substring(0,100)}</div>` : ''}
+      ${s.duration ? `<div class="scene-dur">⏱ ${s.duration}</div>` : ''}
+    </div>`
+  ).join('');
+
+  // Voice over
+  document.getElementById('voiceBox').textContent = data.voiceover || '-';
+
+  // Prompts
+  const p = data.prompts || {};
+  const tools = [
+    { key:'veo3',             label:'Google VEO 3',           text: p.veo3 || p.midjourney || '' },
+    { key:'kling',            label:'Kling AI',               text: p.kling || '' },
+    { key:'runway',           label:'Runway Gen-3',           text: p.runway || '' },
+    { key:'stable_diffusion', label:'Stable Diffusion',       text: p.stable_diffusion || '' }
+  ];
+  document.getElementById('promptsWrap').innerHTML = tools.map(({key,label,text}) => `
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <div class="prompt-tool">— ${label} —</div>
+        <button class="copy-btn" onclick="copyText(this, '${encodeURIComponent(text)}')">Copy</button>
+      </div>
+      <div class="prompt-body">${text || '(tidak tersedia)'}</div>
+    </div>`
+  ).join('');
+
+  setUI('output');
+}
+
+// ===================== COPY =====================
+function copyText(btn, encodedText) {
+  const text = decodeURIComponent(encodedText);
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ===================== EXPORT PDF =====================
+function exportPDF() {
+  const btn = document.getElementById('exportBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Loading...';
+
+  if (window.jspdf) { buildPDF(btn); return; }
+
+  const script = document.createElement('script');
+  script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  script.onload = () => buildPDF(btn);
+  script.onerror = () => {
+    btn.disabled = false; btn.textContent = '⬇ Export PDF';
+    showToast('Gagal load library PDF', 'error');
+  };
+  document.head.appendChild(script);
+}
+
+function buildPDF(btn) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
+  const m = 15, pw = 210, cw = pw - m*2;
+  let y = 20;
+
+  const write = (txt, size, bold, rgb) => {
+    doc.setFontSize(size);
+    doc.setFont('helvetica', bold ? 'bold' : 'normal');
+    doc.setTextColor(...(rgb || [30,30,30]));
+    const lines = doc.splitTextToSize(String(txt||''), cw);
+    lines.forEach(l => {
+      if (y > 275) { doc.addPage(); y = 20; }
+      doc.text(l, m, y);
+      y += size * 0.45;
+    });
+    y += 2;
+  };
+  const hr = () => {
+    if (y > 275) { doc.addPage(); y = 20; }
+    doc.setDrawColor(200,200,200);
+    doc.line(m, y, pw-m, y);
+    y += 5;
+  };
+
+  // Header
+  doc.setFillColor(21,21,26);
+  doc.rect(0,0,210,16,'F');
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(13); doc.setFont('helvetica','bold');
+  doc.text('ZALDAN Storyboard AI v3.2', m, 11);
+  doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text(new Date().toLocaleDateString('id-ID'), pw-m, 11, {align:'right'});
+  y = 26;
+
+  // Meta
+  document.querySelectorAll('#metaTags .meta-tag').forEach(tag => {
+    write(tag.textContent, 9, false, [100,100,160]);
+  });
+  y += 2; hr();
+
+  // Scenes
+  write('SCENE BREAKDOWN', 11, true, [75,131,244]);
+  document.querySelectorAll('#scenesGrid .scene-card').forEach((card,i) => {
+    if (y > 260) { doc.addPage(); y = 20; }
+    write(`Scene ${i+1} — ${card.querySelector('.scene-title')?.textContent||''}`, 10, true, [169,86,214]);
+    const vis = card.querySelector('.scene-visual')?.textContent;
+    const dir = card.querySelector('.scene-dir')?.textContent;
+    const dur = card.querySelector('.scene-dur')?.textContent;
+    if (vis) write(vis, 9, false);
+    if (dir) write(dir, 8, false, [100,120,168]);
+    if (dur) write(dur, 8, false, [75,131,244]);
+    y += 2;
+  });
+  hr();
+
+  // VO
+  write('VOICE OVER SCRIPT', 11, true, [75,131,244]);
+  write(document.getElementById('voiceBox')?.textContent||'', 9, false, [80,100,180]);
+  hr();
+
+  // Prompts
+  write('PROMPT STUDIO', 11, true, [75,131,244]);
+  document.querySelectorAll('#promptsWrap .prompt-card').forEach(card => {
+    write(card.querySelector('.prompt-tool')?.textContent||'', 9, true, [232,90,113]);
+    write(card.querySelector('.prompt-body')?.textContent||'', 8, false, [60,120,60]);
+    y += 2;
+  });
+
+  // Footer
+  const pages = doc.internal.getNumberOfPages();
+  for (let i=1;i<=pages;i++) {
+    doc.setPage(i);
+    doc.setFontSize(7); doc.setTextColor(150,150,150);
+    doc.text(`ZALDAN Storyboard AI — Hal ${i} / ${pages}`, m, 290);
+  }
+
+  doc.save('zaldan-storyboard-v3.pdf');
+  btn.disabled = false; btn.textContent = '⬇ Export PDF';
+  showToast('PDF berhasil diexport ✓');
+}
+
+// ===================== INIT =====================
+window.addEventListener('load', function() {
+  setupUpload('product');
+  setupUpload('model');
+});
+</script>
+</body>
+</html>
